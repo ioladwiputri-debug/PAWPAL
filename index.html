@@ -146,44 +146,60 @@ erDiagram
   pets ||--o{ health_records : punya
   adoption_requests ||--o| adoptions : menjadi
   shelters ||--o{ reviews : dinilai
-  users { int user_id PK
+  users {
+    int user_id PK
     string name
     string email
     string password
-    enum role }
-  shelters { int shelter_id PK
+    enum role
+  }
+  shelters {
+    int shelter_id PK
     int user_id FK
     string name
     string address
-    string phone }
-  categories { int category_id PK
-    string name }
-  pets { int pet_id PK
+    string phone
+  }
+  categories {
+    int category_id PK
+    string name
+  }
+  pets {
+    int pet_id PK
     int shelter_id FK
     int category_id FK
     string name
     string breed
     int age_months
     enum gender
-    enum status }
-  health_records { int record_id PK
+    enum status
+  }
+  health_records {
+    int record_id PK
     int pet_id FK
     string type
     date checked_at
-    text notes }
-  adoption_requests { int request_id PK
+    text notes
+  }
+  adoption_requests {
+    int request_id PK
     int user_id FK
     int pet_id FK
     text reason
-    enum status }
-  adoptions { int adoption_id PK
+    enum status
+  }
+  adoptions {
+    int adoption_id PK
     int request_id FK
-    date adopted_at }
-  reviews { int review_id PK
+    date adopted_at
+  }
+  reviews {
+    int review_id PK
     int user_id FK
     int shelter_id FK
     int rating
-    text comment }
+    text comment
+  }
 </pre></div>
 
     <!-- Penjelasan status & aturan relasi -->
@@ -335,7 +351,7 @@ flowchart TD
 <!-- ======================= 5. JAVASCRIPT ======================= -->
 
 <!-- Library Mermaid (dari internet): mengubah teks diagram jadi gambar -->
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 
 <script>
 /* ==========================================================================
