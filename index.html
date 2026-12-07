@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<!--
+  PAWPAL - index.html
+  Struktur file ini:
+    1. <head>    : pengaturan halaman, font, dan penghubung ke style.css
+    2. <header>  : judul besar halaman
+    3. <nav>     : tombol tab (dibuat oleh JavaScript)
+    4. <main>    : 5 tab isi (Ringkasan, Prototype, ERD, Alur sistem, CRUD)
+    5. <script>  : JavaScript (navigasi tab, diagram, dan prototype interaktif)
+  Tampilan/warna ada di file terpisah: style.css (harus satu folder dengan file ini).
+-->
+<html lang="id">
+
+<!-- ======================= 1. HEAD ======================= -->
+<head>
+  <!-- Agar huruf Indonesia/emoji tampil benar -->
+  <meta charset="utf-8">
+
+  <!-- Agar tampilan pas di layar HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>PAWPAL: Rancangan Sistem Adopsi Hewan</title>
+
+  <!-- Font dari Google Fonts (butuh internet): Fredoka untuk judul, Figtree untuk isi -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Menghubungkan ke file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ======================= 2. HEADER ======================= -->
+<header>
+  <h1>PAWPAL</h1>
+  <p>Pet Adoption &amp; Welfare Management System. Tim rescue untuk hewan yang mencari rumah. Rancangan lengkap: konsep, prototype UI/UX yang bisa diklik, ERD, alur sistem, dan CRUD.</p>
+</header>
+
+<!-- ======================= 3. NAVIGASI TAB =======================
+     Wadah ini kosong di HTML; tombol tab diisi oleh JavaScript di bawah. -->
+<nav>
+  <div id="nav"></div>
+</nav>
+
+<main>
+
+  <!-- ======================= TAB 1: RINGKASAN ======================= -->
+  <section id="s0">
+
+    <!-- Latar belakang, tujuan, dan teknologi -->
+    <h2>Ringkasan proyek</h2>
+    <div class="grid">
+      <div class="box alt">
+        <h3>Latar belakang</h3>
+        <p>Proses adopsi hewan di banyak shelter masih lewat chat dan formulir kertas. Data hewan tercecer, calon adopter tidak tahu statusnya, dan riwayat kesehatan sulit dilacak.</p>
+      </div>
+      <div class="box alt">
+        <h3>Tujuan</h3>
+        <ul>
+          <li>Menghubungkan shelter dengan masyarakat dalam satu platform</li>
+          <li>Membuat proses adopsi transparan dan terlacak</li>
+          <li>Menyimpan riwayat kesehatan hewan secara rapi</li>
+        </ul>
+      </div>
+      <div class="box alt">
+        <h3>Teknologi usulan</h3>
+        <p>Laravel + MySQL, Blade/Tailwind untuk tampilan, Laravel Auth dengan role middleware, library QR code untuk profil hewan.</p>
+      </div>
+    </div>
+
+    <!-- Tiga jenis pengguna sistem -->
+    <h2 style="margin-top:28px">Role pengguna</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>🛠️ Admin</h3>
+        <p>Mengelola seluruh sistem: akun pengguna, verifikasi shelter, kategori, moderasi ulasan, laporan.</p>
+      </div>
+      <div class="box">
+        <h3>🏡 Shelter</h3>
+        <p>Mengelola data hewan, riwayat kesehatan, meninjau permohonan adopsi, menjadwalkan pertemuan.</p>
+      </div>
+      <div class="box">
+        <h3>🐾 Adopter</h3>
+        <p>Mencari hewan, mengajukan adopsi, memantau status, memberi ulasan setelah adopsi selesai.</p>
+      </div>
+    </div>
+
+    <!-- Daftar fitur (label kecil / tag) -->
+    <h2 style="margin-top:28px">Fitur</h2>
+    <div class="box">
+      <b>Fitur utama</b><br>
+      <span class="tag">Katalog interaktif</span>
+      <span class="tag">Pengajuan &amp; tracking adopsi</span>
+      <span class="tag">QR profil hewan</span>
+      <span class="tag">Riwayat kesehatan</span>
+      <span class="tag">Dashboard analitik</span>
+      <br><br>
+      <b>Fitur unggulan</b><br>
+      <span class="tag">Compatibility Finder: cocokkan hewan dengan gaya hidup adopter</span>
+      <span class="tag">QR Pet Profile: scan untuk lihat profil &amp; vaksin</span>
+      <span class="tag">Adoption Tracker: status real-time</span>
+    </div>
+  </section>
+
+
+  <!-- ======================= TAB 2: PROTOTYPE UI/UX =======================
+       Kiri  : daftar tombol layar (diisi JavaScript, id="screens")
+       Kanan : jendela browser tiruan; isi layar digambar JavaScript (id="scr") -->
+  <section id="s1">
+    <h2>Prototype UI/UX</h2>
+    <p style="color:var(--mute);margin-top:-6px">Bisa diklik. Coba cari hewan, buka detailnya, kirim permohonan, lalu lihat trackingnya.</p>
+
+    <div class="proto">
+      <div class="screens" id="screens"></div>
+
+      <div class="win">
+        <!-- Bar atas jendela: tiga titik + alamat URL (teksnya berubah tiap pindah layar) -->
+        <div class="bar"><i></i><i></i><i></i><span id="url">pawpal.id</span></div>
+        <!-- Isi layar prototype -->
+        <div class="scr" id="scr"></div>
+      </div>
+    </div>
+
+    <!-- Penjelasan panduan desain -->
+    <div class="wide" style="margin-top:18px">
+      <b>Panduan desain</b>
+      <p class="n" style="margin:6px 0">Konsep: tim rescue hewan dengan nuansa kartun petualangan. Warna: biru #1B63C9 (utama), merah #E03A3E (tombol aksi), kuning #FFC933 (lencana dan sorotan), langit #E4F0FF (latar). Font: Fredoka (bulat dan tebal) untuk judul, Figtree untuk isi. Kartu dan tombol berkontur tebal dengan bayangan offset seperti stiker, logo berbentuk lencana. Semua aset orisinal, tanpa karakter atau logo dari karya lain.</p>
+    </div>
+  </section>
+
+
+  <!-- ======================= TAB 3: ERD (DATABASE) =======================
+       Teks di dalam <pre class="mermaid"> diubah jadi gambar diagram oleh
+       library Mermaid. Jadi isinya jangan diubah susunannya sembarangan. -->
+  <section id="s2">
+    <h2>Rancangan database (ERD)</h2>
+
+    <div class="wide"><pre class="mermaid">
+erDiagram
+  users ||--o| shelters : mengelola
+  users ||--o{ adoption_requests : mengajukan
+  users ||--o{ reviews : menulis
+  shelters ||--o{ pets : memiliki
+  categories ||--o{ pets : mengelompokkan
+  pets ||--o{ adoption_requests : diminta
+  pets ||--o{ health_records : punya
+  adoption_requests ||--o| adoptions : menjadi
+  shelters ||--o{ reviews : dinilai
+  users { int user_id PK
+    string name
+    string email
+    string password
+    enum role }
+  shelters { int shelter_id PK
+    int user_id FK
+    string name
+    string address
+    string phone }
+  categories { int category_id PK
+    string name }
+  pets { int pet_id PK
+    int shelter_id FK
+    int category_id FK
+    string name
+    string breed
+    int age_months
+    enum gender
+    enum status }
+  health_records { int record_id PK
+    int pet_id FK
+    string type
+    date checked_at
+    text notes }
+  adoption_requests { int request_id PK
+    int user_id FK
+    int pet_id FK
+    text reason
+    enum status }
+  adoptions { int adoption_id PK
+    int request_id FK
+    date adopted_at }
+  reviews { int review_id PK
+    int user_id FK
+    int shelter_id FK
+    int rating
+    text comment }
+</pre></div>
+
+    <!-- Penjelasan status & aturan relasi -->
+    <div class="grid">
+      <div class="box">
+        <h3>Status hewan</h3>
+        <p>tersedia → diproses → teradopsi</p>
+      </div>
+      <div class="box">
+        <h3>Status permohonan</h3>
+        <p>diajukan → diverifikasi → disetujui → meet &amp; greet → selesai (atau ditolak)</p>
+      </div>
+      <div class="box">
+        <h3>Aturan relasi</h3>
+        <p>Satu hewan hanya boleh punya satu permohonan aktif. Ulasan hanya bisa ditulis adopter yang adopsinya selesai.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================= TAB 4: ALUR SISTEM =======================
+       Flowchart juga ditulis dalam format Mermaid. -->
+  <section id="s3">
+    <h2>Alur sistem</h2>
+
+    <div class="wide"><pre class="mermaid">
+flowchart TD
+  A([Mulai]) --> B[Akses website]
+  B --> C{Sudah punya akun?}
+  C -- Belum --> D[Register] --> E[Login]
+  C -- Sudah --> E
+  E --> F{Pilih role}
+  F -- Adopter --> G[Jelajahi katalog] --> H[Lihat detail hewan] --> I[Isi formulir adopsi] --> J[Pantau status]
+  F -- Shelter --> K[Kelola data hewan] --> L[Tinjau permohonan] --> M{Disetujui?}
+  M -- Ya --> N[Jadwalkan meet and greet] --> O["Adopsi selesai, status hewan Teradopsi"]
+  M -- Tidak --> P[Kirim alasan penolakan]
+  F -- Admin --> Q[Kelola user, kategori, ulasan, laporan]
+  J --> R[Beri ulasan]
+  O --> R
+  R --> S([Logout])
+  P --> S
+  Q --> S
+</pre></div>
+
+    <!-- Sitemap & hak akses -->
+    <div class="grid">
+      <div class="box">
+        <h3>Sitemap</h3>
+        <ul>
+          <li>Publik: Beranda, Katalog, Detail Hewan, Tentang, Login/Register</li>
+          <li>Adopter: Formulir adopsi, Tracking, Favorit, Ulasan</li>
+          <li>Shelter: Dashboard, Hewan, Permohonan, Kesehatan, Jadwal</li>
+          <li>Admin: Pengguna, Kategori, Ulasan, Laporan</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Hak akses</h3>
+        <p>Semua halaman dilindungi middleware role. Pengguna yang membuka halaman role lain diarahkan ke dashboard miliknya.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================= TAB 5: CRUD UTAMA ======================= -->
+  <section id="s4">
+    <h2>CRUD utama</h2>
+
+    <!-- Tabel: modul apa saja dan siapa yang boleh Create/Read/Update/Delete -->
+    <div class="wide">
+      <table>
+        <tr>
+          <th>Modul</th><th>Create</th><th>Read</th><th>Update</th><th>Delete</th><th>Pelaku</th>
+        </tr>
+        <tr>
+          <td><b>Pet Management</b></td>
+          <td>Tambah hewan + foto</td>
+          <td>Katalog &amp; detail</td>
+          <td>Ubah data &amp; status</td>
+          <td>Hapus hewan</td>
+          <td>Shelter, Admin</td>
+        </tr>
+        <tr>
+          <td><b>Adoption Request</b></td>
+          <td>Ajukan adopsi</td>
+          <td>Daftar &amp; tracking</td>
+          <td>Ubah status (shelter), edit data (adopter sebelum diverifikasi)</td>
+          <td>Batalkan permohonan</td>
+          <td>Adopter, Shelter</td>
+        </tr>
+        <tr>
+          <td><b>User Management</b></td>
+          <td>Register / tambah akun</td>
+          <td>Daftar pengguna</td>
+          <td>Ubah profil &amp; role</td>
+          <td>Nonaktifkan akun</td>
+          <td>Admin</td>
+        </tr>
+        <tr>
+          <td><b>Category Management</b></td>
+          <td>Tambah kategori</td>
+          <td>Daftar kategori</td>
+          <td>Ubah nama</td>
+          <td>Hapus (jika kosong)</td>
+          <td>Admin</td>
+        </tr>
+        <tr>
+          <td><b>Health Records</b></td>
+          <td>Catat vaksin / periksa</td>
+          <td>Riwayat per hewan</td>
+          <td>Koreksi catatan</td>
+          <td>Hapus catatan</td>
+          <td>Shelter</td>
+        </tr>
+        <tr>
+          <td><b>Reviews</b></td>
+          <td>Tulis ulasan</td>
+          <td>Ulasan shelter</td>
+          <td>Edit ulasan sendiri</td>
+          <td>Hapus (moderasi)</td>
+          <td>Adopter, Admin</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Validasi, contoh route, halaman pendukung -->
+    <div class="grid">
+      <div class="box">
+        <h3>Validasi penting</h3>
+        <ul>
+          <li>Foto maks 2 MB, format jpg/png</li>
+          <li>Nomor telepon hanya angka</li>
+          <li>Alasan adopsi minimal 30 karakter</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Contoh route</h3>
+        <p>GET /pets, POST /pets, PUT /pets/{id}, DELETE /pets/{id}. Pola sama untuk modul lain, dibungkus middleware role.</p>
+      </div>
+      <div class="box">
+        <h3>Halaman pendukung</h3>
+        <p>Dashboard (statistik adopsi per bulan), laporan, dan halaman publik /pet/{id} dari hasil scan QR.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ======================= 5. JAVASCRIPT ======================= -->
+
+<!-- Library Mermaid (dari internet): mengubah teks diagram jadi gambar -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+
+<script>
+/* ==========================================================================
+   A. NAVIGASI TAB
+   Membuat tombol tab di <nav> dan mengatur section mana yang tampil.
+   ========================================================================== */
+
+// Nama-nama tab (urutannya sama dengan urutan <section> s0 sampai s4)
+const tabs = ['Ringkasan', 'Prototype UI/UX', 'ERD', 'Alur sistem', 'CRUD'];
+const nav  = document.getElementById('nav');
+
+// Menampilkan tab ke-i: section aktif diberi class "on", tombol ikut disorot
+function showTab(i) {
+  document.querySelectorAll('section').forEach((s, j) => s.classList.toggle('on', i == j));
+  [...nav.children].forEach((b, j) => b.classList.toggle('on', i == j));
+  // Simpan nomor tab di alamat (#t0, #t1, ...) agar bisa dibagikan/dibuka ulang
+  try { location.hash = 't' + i } catch (e) {}
+}
+
+// Membuat satu tombol untuk setiap tab
+tabs.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.textContent = t;
+  b.onclick = () => showTab(i);
+  nav.appendChild(b);
+});
+
+// Menyalakan Mermaid agar diagram ERD & flowchart digambar otomatis
+try { mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { useMaxWidth: true } }) } catch (e) {}
+
+
+/* ==========================================================================
+   B. DATA PROTOTYPE
+   Data contoh (bukan dari database sungguhan).
+   ========================================================================== */
+
+// Daftar hewan: id, nama (n), jenis (s), emoji (e), umur (a), gender (g), tanggal masuk (d)
+const P = [
+  { id: 1, n: 'Milo', s: 'Kucing',  e: '🐱', a: '8 bulan', g: '♂', d: '12 Sep 2025' },
+  { id: 2, n: 'Luna', s: 'Kucing',  e: '😺', a: '1 tahun', g: '♀', d: '3 Okt 2025'  },
+  { id: 3, n: 'Max',  s: 'Anjing',  e: '🐶', a: '1 tahun', g: '♂', d: '20 Agu 2025' },
+  { id: 4, n: 'Bubu', s: 'Kelinci', e: '🐰', a: '6 bulan', g: '♀', d: '1 Nov 2025'  },
+  { id: 5, n: 'Coco', s: 'Anjing',  e: '🐕', a: '3 tahun', g: '♀', d: '9 Jul 2025'  }
+];
+
+// Nama 6 layar prototype
+const SC = ['Landing page', 'Katalog hewan', 'Detail hewan', 'Formulir adopsi', 'Dashboard shelter', 'Tracking adopsi'];
+
+// Alamat URL tiruan untuk tiap layar (tampil di bar jendela)
+const U = [
+  'pawpal.id',
+  'pawpal.id/hewan',
+  'pawpal.id/hewan/milo',
+  'pawpal.id/adopsi/ajukan',
+  'pawpal.id/shelter',
+  'pawpal.id/adopsi/APW001'
+];
+
+
+/* ==========================================================================
+   C. STATE (kondisi prototype saat ini)
+   Nilai-nilai ini berubah saat pengguna mengklik prototype.
+   ========================================================================== */
+let cur  = 0;          // nomor layar yang sedang dibuka
+let cat  = 'Semua';    // filter kategori di katalog
+let q    = '';         // kata kunci pencarian
+let pet  = P[0];       // hewan yang sedang dibuka di halaman detail
+let tab  = 0;          // tab kecil di detail (0=Deskripsi, 1=Kesehatan, 2=Galeri)
+let sent = false;      // apakah formulir adopsi sudah dikirim
+let reqs = [           // daftar permohonan masuk di dashboard shelter
+  { n: 'Rina, untuk Luna', s: 'Menunggu' },
+  { n: 'Dimas, untuk Max', s: 'Menunggu' }
+];
+
+// Singkatan untuk document.getElementById
+const $ = id => document.getElementById(id);
+
+
+/* ==========================================================================
+   D. NAVIGASI ANTAR LAYAR PROTOTYPE
+   ========================================================================== */
+
+// Pindah ke layar ke-i: ganti URL tiruan, sorot tombol, lalu gambar ulang isi
+function go(i) {
+  cur = i;
+  $('url').textContent = U[i];
+  [...$('screens').children].forEach((b, j) => b.classList.toggle('on', j == i));
+  draw();
+}
+
+// Membuat tombol pilihan layar di sisi kiri prototype
+SC.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.textContent = (i + 1) + '. ' + t;
+  b.onclick = () => go(i);
+  $('screens').appendChild(b);
+});
+
+
+/* ==========================================================================
+   E. FUNGSI BANTU KATALOG
+   ========================================================================== */
+
+// Menyaring hewan berdasarkan kategori dan kata kunci pencarian
+function list() {
+  return P.filter(p =>
+    (cat == 'Semua' || p.s == cat) &&
+    p.n.toLowerCase().includes(q.toLowerCase())
+  );
+}
+
+// Membuat HTML kartu-kartu hewan (atau pesan kosong jika tidak ada yang cocok)
+function cards() {
+  const l = list();
+  if (!l.length) {
+    return '<p class="n">Belum ada hewan yang cocok. Coba kata kunci atau kategori lain.</p>';
+  }
+  return l.map(p => `
+    <button class="pet" onclick="open_(${p.id})">
+      <div class="em">${p.e}</div>
+      <b>${p.n} ${p.g}</b>
+      <small>${p.a} · ${p.s}</small>
+    </button>`).join('');
+}
+
+// Membuka halaman detail untuk hewan dengan id tertentu
+function open_(id) {
+  pet = P.find(p => p.id == id);
+  tab = 0;
+  go(2);
+}
+
+// Membuat tombol filter kategori
+function chips() {
+  return ['Semua', 'Anjing', 'Kucing', 'Kelinci']
+    .map(c => `<button class="${c == cat ? 'on' : ''}" onclick="cat='${c}';draw()">${c}</button>`)
+    .join('');
+}
+
+// Dipanggil saat mengetik di kolom cari: hanya memperbarui daftar kartu
+function filt(v) {
+  q = v;
+  $('grid').innerHTML = cards();
+}
+
+
+/* ==========================================================================
+   F. MENGGAMBAR ISI LAYAR (satu fungsi untuk tiap layar)
+   ========================================================================== */
+
+// Layar 1: Landing page (hero + tombol kategori)
+function renderLanding() {
+  return `
+    <div class="top">
+      <span class="logo">🐾 PAWPAL</span>
+      <span>
+        <a style="margin-right:14px;color:var(--mute)">Jelajahi</a>
+        <button class="btn" onclick="go(3)">Masuk</button>
+      </span>
+    </div>
+    <div class="hero">
+      <div>
+        <h2>Misi hari ini: cari rumah baru!</h2>
+        <p>Satu hewan, satu keluarga. Pilih sahabat dari shelter terpercaya, ajukan dari rumah, dan pantau misinya sampai selesai.</p>
+        <button class="btn" onclick="go(1)">Mulai misi</button>
+        <button class="btn o" onclick="go(5)">Cek progres</button>
+      </div>
+      <div class="blob">🐶</div>
+    </div>
+    <div class="chips">
+      ${['Anjing', 'Kucing', 'Kelinci'].map(c => `<button onclick="cat='${c}';go(1)">${c}</button>`).join(' ')}
+    </div>`;
+}
+
+// Layar 2: Katalog hewan (pencarian + filter + kartu)
+function renderKatalog() {
+  return `
+    <div class="top"><span class="logo">Hewan yang mencari rumah</span></div>
+    <div class="search">
+      <input placeholder="Cari nama hewan" value="${q}" oninput="filt(this.value)">
+    </div>
+    <div class="chips">${chips()}</div>
+    <div class="pets" id="grid">${cards()}</div>`;
+}
+
+// Layar 3: Detail hewan (3 tab kecil: Deskripsi, Kesehatan, Galeri)
+function renderDetail() {
+  // Isi tiap tab kecil
+  const isiTab = [
+    `<p>${pet.n} anak yang ramah dan sudah terbiasa dengan manusia. Cocok untuk keluarga dengan anak.</p>`,
+    `<p>✅ Vaksin lengkap<br>✅ Steril: belum<br>📅 Pemeriksaan terakhir: 2 Nov 2025</p>`,
+    `<p class="n">Galeri foto ${pet.n} (3 foto).</p>`
+  ][tab];
+
+  const tombolTab = ['Deskripsi', 'Kesehatan', 'Galeri']
+    .map((x, i) => `<button class="${i == tab ? 'on' : ''}" onclick="tab=${i};draw()">${x}</button>`)
+    .join('');
+
+  return `
+    <div class="det">
+      <div class="em">${pet.e}</div>
+      <div>
+        <h2>${pet.n} ${pet.g}</h2>
+        <p class="n">${pet.a} · ${pet.s} · Masuk ${pet.d}</p>
+        <span class="tag">Tersedia</span>
+        <div class="tabs">${tombolTab}</div>
+        ${isiTab}
+        <button class="btn" onclick="go(3)">Adopsi ${pet.n}</button>
+      </div>
+    </div>`;
+}
+
+// Layar 4: Formulir adopsi (atau pesan sukses setelah dikirim)
+function renderForm() {
+  if (sent) {
+    return `
+      <div class="ok">Permohonan untuk ${pet.n} terkirim. Shelter akan memverifikasi dalam 1-2 hari kerja.</div>
+      <p><button class="btn" onclick="go(5)">Lihat status</button></p>`;
+  }
+  return `
+    <h2>Ajukan adopsi ${pet.n}</h2>
+    <div class="f">
+      <label>Nama lengkap</label><input id="f1">
+      <label>No. telepon</label><input id="f2" inputmode="numeric">
+      <label>Alamat</label><input id="f3">
+      <label>Alasan ingin mengadopsi (min. 30 karakter)</label><textarea id="f4" rows="3"></textarea>
+      <div id="err" style="color:var(--rose);font-size:14px"></div>
+      <button class="btn" onclick="send()">Kirim permohonan</button>
+    </div>`;
+}
+
+// Layar 5: Dashboard shelter (statistik + daftar permohonan yang bisa disetujui/ditolak)
+function renderDashboard() {
+  const daftarPermohonan = reqs.map((r, i) => `
+    <div class="row">
+      <span>${r.n}</span>
+      ${r.s == 'Menunggu'
+        ? `<span>
+             <button class="btn" onclick="reqs[${i}].s='Disetujui';draw()">Setujui</button>
+             <button class="btn o" onclick="reqs[${i}].s='Ditolak';draw()">Tolak</button>
+           </span>`
+        : `<span class="tag">${r.s}</span>`}
+    </div>`).join('');
+
+  return `
+    <div class="dash">
+      <div class="side">
+        <b>🐾 PAWPAL</b><br><br>
+        <div class="on">Dashboard</div>
+        <div>Hewan saya</div>
+        <div>Permohonan</div>
+        <div>Kesehatan</div>
+        <div>Jadwal</div>
+        <div>Laporan</div>
+      </div>
+      <div class="dm">
+        <h3>Halo, Shelter Paw!</h3>
+        <div class="kpi">
+          <div><b>25</b>Total hewan</div>
+          <div><b>12</b>Tersedia</div>
+          <div><b>${reqs.length}</b>Permohonan</div>
+          <div><b>5</b>Adopsi bulan ini</div>
+        </div>
+        <b>Permohonan masuk</b>
+        ${daftarPermohonan}
+      </div>
+    </div>`;
+}
+
+// Layar 6: Tracking adopsi (garis langkah-langkah progres)
+function renderTracking() {
+  // Jumlah langkah yang sudah selesai: 2 jika baru dikirim, 3 jika sudah disetujui
+  const n = sent ? 2 : 3;
+
+  const langkah = ['Diajukan', 'Diverifikasi', 'Disetujui', 'Meet & Greet', 'Selesai']
+    .map((x, i) => `<div class="st ${i < n ? 'd' : ''}"><b>${i < n ? '✓' : ''}</b>${x}</div>`)
+    .join('');
+
+  return `
+    <h2>Progres misi #APW001</h2>
+    <div class="steps">${langkah}</div>
+    <div class="ok">${sent
+      ? 'Permohonan kamu sedang diverifikasi shelter.'
+      : 'Permohonan disetujui! Silakan atur jadwal pertemuan dengan shelter.'}</div>`;
+}
+
+// Fungsi utama: memilih fungsi gambar sesuai layar yang sedang dibuka
+function draw() {
+  const layar = [renderLanding, renderKatalog, renderDetail, renderForm, renderDashboard, renderTracking];
+  $('scr').innerHTML = layar[cur]();
+}
+
+
+/* ==========================================================================
+   G. KIRIM FORMULIR ADOPSI (beserta validasi)
+   ========================================================================== */
+function send() {
+  // Ambil isi 4 kolom formulir (nama, telepon, alamat, alasan)
+  const a = ['f1', 'f2', 'f3', 'f4'].map(i => $(i).value.trim());
+
+  // Validasi 1: semua kolom wajib diisi
+  if (a.some(x => !x)) {
+    $('err').textContent = 'Lengkapi semua kolom dulu.';
+    return;
+  }
+  // Validasi 2: nomor telepon hanya angka
+  if (!/^\d+$/.test(a[1])) {
+    $('err').textContent = 'Nomor telepon hanya boleh angka.';
+    return;
+  }
+  // Validasi 3: alasan minimal 30 karakter
+  if (a[3].length < 30) {
+    $('err').textContent = 'Alasan minimal 30 karakter, sekarang ' + a[3].length + '.';
+    return;
+  }
+
+  // Lolos semua validasi: tandai terkirim dan tambahkan ke daftar permohonan shelter
+  sent = true;
+  reqs.unshift({ n: a[0] + ', untuk ' + pet.n, s: 'Menunggu' });
+  draw();
+}
+
+
+/* ==========================================================================
+   H. START (dijalankan saat halaman pertama dibuka)
+   ========================================================================== */
+
+// Baca nomor tab dari alamat (#t2 dst.); kalau tidak ada, mulai dari tab pertama
+const h = parseInt((location.hash || '#t0').slice(2)) || 0;
+showTab(h);
+go(0);   // tampilkan layar prototype pertama (Landing page)
+</script>
+
+</body>
+</html>
