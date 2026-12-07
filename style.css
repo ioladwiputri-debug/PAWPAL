@@ -1,0 +1,722 @@
+/* ==========================================================================
+   PAWPAL - style.css
+   Semua tampilan (warna, ukuran, tata letak) halaman PAWPAL ada di file ini.
+   Urutan file:
+     1. Variabel warna & pengaturan dasar
+     2. Header & navigasi tab
+     3. Konten umum (kartu, tabel, tag)
+     4. Prototype UI/UX (jendela browser tiruan & isi layarnya)
+     5. Responsif (tampilan HP)
+     6. Tema kartun (menimpa gaya di atas)
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. VARIABEL WARNA & PENGATURAN DASAR
+   -------------------------------------------------------------------------- */
+
+/* Variabel warna. Cukup ubah di sini, semua bagian halaman ikut berubah.
+   Baris box-sizing & padding mengatur jarak aman di HP (poni/notch layar). */
+:root {
+  --bg:   #e4f0ff;   /* warna latar halaman (langit) */
+  --card: #ffffff;   /* warna latar kartu */
+  --ink:  #12284a;   /* warna teks utama */
+  --mute: #4a5f80;   /* warna teks sekunder (lebih pudar) */
+  --g:    #1b63c9;   /* warna utama (biru) */
+  --g2:   #d3e6ff;   /* biru muda untuk permukaan/sorotan */
+  --amb:  #ffc933;   /* kuning untuk lencana & aksen */
+  --line: #b7d0f2;   /* warna garis pemisah tipis */
+  --rose: #e03a3e;   /* merah untuk tombol aksi & pesan error */
+  --edge: #12284a;   /* warna kontur tebal bergaya stiker */
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Mode gelap: aktif otomatis kalau perangkat memakai dark mode.
+   Hanya mengganti nilai variabel di atas. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:   #0c1730;
+    --card: #14254a;
+    --ink:  #eaf1ff;
+    --mute: #9db4db;
+    --g:    #6aa8ff;
+    --g2:   #1d3566;
+    --line: #2a447c;
+    --edge: #4d73b8;
+  }
+}
+
+/* Semua elemen: lebar/tinggi sudah termasuk padding dan border */
+* {
+  box-sizing: border-box;
+}
+
+/* Saat lompat ke bagian halaman, beri jarak dari atas layar */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Pengaturan dasar seluruh halaman: warna, font, jarak antar baris */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Figtree, system-ui, sans-serif;
+}
+
+/* Gaya dasar semua judul */
+h1, h2, h3 {
+  font-family: 'Bricolage Grotesque', Figtree, sans-serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+h2 { font-size: 28px; margin-bottom: 14px; }
+h3 { font-size: 19px; margin-bottom: 6px; }
+
+
+/* --------------------------------------------------------------------------
+   2. HEADER & NAVIGASI TAB
+   -------------------------------------------------------------------------- */
+
+/* Bagian kepala halaman (judul PAWPAL + deskripsi singkat) */
+header {
+  padding: 40px 20px 8px;
+  max-width: 1040px;
+  margin: auto;
+}
+
+header h1 {
+  font-size: clamp(34px, 6vw, 60px);  /* ukuran menyesuaikan lebar layar */
+  font-weight: 800;
+  color: var(--g);
+}
+
+header p {
+  max-width: 60ch;
+  color: var(--mute);
+  margin: 8px 0 0;
+}
+
+/* Bar navigasi: menempel di atas saat halaman di-scroll */
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Wadah tombol tab: berjajar ke samping, bisa digeser di HP */
+nav div {
+  max-width: 1040px;
+  margin: auto;
+  padding: 8px 20px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+/* Tombol tab (Ringkasan, Prototype, ERD, dst.) */
+nav button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: 600 15px Figtree;
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Tab yang sedang aktif */
+nav button.on {
+  background: var(--g);
+  color: #fff;
+}
+
+/* Area isi utama halaman */
+main {
+  max-width: 1040px;
+  margin: auto;
+  padding: 24px 20px 60px;
+}
+
+/* Setiap tab = satu <section>. Disembunyikan, kecuali yang diberi class "on" */
+section {
+  display: none;
+}
+section.on {
+  display: block;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. KONTEN UMUM (KARTU, TABEL, TAG)
+   -------------------------------------------------------------------------- */
+
+/* Grid otomatis: kartu berjajar, turun ke bawah jika layar sempit */
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Kartu putih berisi teks */
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+/* Variasi kartu dengan sudut tidak simetris */
+.box.alt {
+  border-radius: 4px 22px 4px 22px;
+}
+
+/* Teks & daftar di dalam kartu */
+.box p,
+.box li {
+  color: var(--mute);
+  margin: 4px 0;
+  font-size: 15px;
+}
+.box ul {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+
+/* Wadah lebar (untuk diagram & tabel). Bisa digeser ke samping jika kepanjangan */
+.wide {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+/* Tabel CRUD */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 14px;
+}
+th, td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  color: var(--g);
+  font-weight: 600;
+}
+
+/* Kelas bantu untuk teks berwarna */
+.y { color: var(--g);    font-weight: 600; }  /* penekanan (biru) */
+.n { color: var(--mute); }                    /* teks pudar */
+
+/* Label kecil berbentuk pil (contoh: "Katalog interaktif") */
+.tag {
+  display: inline-block;
+  background: var(--g2);
+  color: var(--g);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+  margin: 2px 4px 2px 0;
+}
+
+/* Diagram Mermaid ditaruh di tengah */
+.mermaid {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. PROTOTYPE UI/UX
+   -------------------------------------------------------------------------- */
+
+/* Tata letak prototype: daftar layar di kiri, jendela tiruan di kanan */
+.proto {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Daftar tombol pilihan layar (1. Landing page, 2. Katalog, ...) */
+.screens {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.screens button {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font: 500 14px Figtree;
+  cursor: pointer;
+}
+.screens button.on {            /* layar yang sedang dibuka */
+  border-color: var(--g);
+  background: var(--g2);
+  color: var(--g);
+  font-weight: 600;
+}
+
+/* Jendela browser tiruan tempat layar prototype ditampilkan */
+.win {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 520px;
+  box-shadow: 0 14px 30px -18px rgba(30, 50, 35, .5);
+}
+
+/* Bar atas jendela: 3 titik + alamat URL */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.bar i {                        /* tiga titik kecil */
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.bar span {                     /* teks alamat, mis. pawpal.id */
+  margin-left: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* Area isi di dalam jendela */
+.scr {
+  padding: 22px;
+}
+
+/* Baris atas tiap layar (logo + menu) */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  font-weight: 600;
+}
+
+/* Logo PAWPAL */
+.logo {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 800;
+  color: var(--g);
+  font-size: 20px;
+}
+
+/* Tombol utama dan tombol outline (.btn.o) */
+.btn {
+  background: var(--g);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font: 600 15px Figtree;
+  cursor: pointer;
+}
+.btn.o {
+  background: none;
+  color: var(--g);
+  border: 1.5px solid var(--g);
+}
+
+/* --- Layar 1: Landing page --- */
+
+/* Bagian hero: teks di kiri, gambar di kanan */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.hero h2 { font-size: clamp(28px, 4vw, 40px); }
+.hero p  { color: var(--mute); }
+
+/* Bentuk bulat besar tempat emoji hewan di hero */
+.blob {
+  aspect-ratio: 1;
+  background: var(--g2);
+  border-radius: 58% 42% 50% 50% / 45% 55% 45% 55%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(70px, 12vw, 120px);
+}
+
+/* --- Layar 2: Katalog hewan --- */
+
+/* Kolom pencarian dan isian formulir (dipakai bersama) */
+.search {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.search input,
+.f input,
+.f textarea,
+.f select {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Tombol filter kategori (Semua / Anjing / Kucing / Kelinci) */
+.chips button {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  padding: 6px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  font: 500 14px Figtree;
+}
+.chips button.on {
+  background: var(--g);
+  color: #fff;
+  border-color: var(--g);
+}
+
+/* Grid kartu hewan */
+.pets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Satu kartu hewan */
+.pet {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  background: var(--card);
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+}
+.pet:hover { border-color: var(--g); }
+.pet .em {                      /* kotak emoji hewan di dalam kartu */
+  background: var(--g2);
+  border-radius: 10px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+.pet b     { display: block; }
+.pet small { color: var(--mute); }
+
+/* --- Layar 3: Detail hewan --- */
+
+/* Gambar di kiri, informasi di kanan */
+.det {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+}
+.det .em {
+  background: var(--g2);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 96px;
+  min-height: 200px;
+}
+
+/* Tab kecil di detail (Deskripsi / Kesehatan / Galeri) */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tabs button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  padding: 8px 12px;
+  cursor: pointer;
+  font: 600 14px Figtree;
+  border-bottom: 2px solid transparent;
+}
+.tabs button.on {
+  color: var(--g);
+  border-color: var(--g);
+}
+
+/* --- Layar 4: Formulir adopsi --- */
+
+.f {
+  display: grid;
+  gap: 10px;
+  max-width: 480px;
+}
+.f label {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+/* --- Layar 6: Tracking adopsi --- */
+
+/* Garis langkah-langkah progres */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  position: relative;
+}
+.steps:before {                 /* garis abu-abu di belakang lingkaran */
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 13px;
+  height: 3px;
+  background: var(--line);
+}
+.st {                           /* satu langkah */
+  position: relative;
+  text-align: center;
+  font-size: 12px;
+  flex: 1;
+  color: var(--mute);
+}
+.st b {                         /* lingkaran nomor/centang */
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--line);
+  margin: 0 auto 6px;
+  position: relative;
+  color: #fff;
+  font-size: 13px;
+}
+.st.d b { background: var(--g); }   /* langkah yang sudah selesai */
+.st.d    { color: var(--ink); }
+
+/* Kotak pesan sukses / info */
+.ok {
+  background: var(--g2);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--g);
+  font-weight: 600;
+}
+
+/* --- Layar 5: Dashboard shelter --- */
+
+/* Sidebar di kiri, konten di kanan. margin negatif agar menempel ke tepi jendela */
+.dash {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  min-height: 430px;
+  margin: -22px;
+}
+.side {                         /* sidebar menu */
+  background: var(--g);
+  color: #fff;
+  padding: 16px 12px;
+  font-size: 14px;
+}
+.side div {
+  padding: 7px 8px;
+  border-radius: 8px;
+  opacity: .8;
+}
+.side div.on {                  /* menu yang aktif */
+  background: rgba(255, 255, 255, .18);
+  opacity: 1;
+}
+.dm {                           /* area isi dashboard */
+  padding: 20px;
+}
+
+/* Kotak statistik (Total hewan, Tersedia, dst.) */
+.kpi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.kpi div {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.kpi b {                        /* angka besar */
+  display: block;
+  font: 800 24px 'Bricolage Grotesque';
+  color: var(--g);
+}
+
+/* Satu baris daftar permohonan masuk */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.row button {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIF (LAYAR KECIL / HP, LEBAR <= 700px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  /* Susunan 2 kolom berubah jadi 1 kolom (atas-bawah) */
+  .proto, .hero, .det { grid-template-columns: 1fr; }
+
+  /* Daftar layar jadi berjajar ke samping dan bisa digeser */
+  .screens { flex-direction: row; overflow-x: auto; }
+  .screens button { white-space: nowrap; }
+
+  /* Dashboard: sidebar disembunyikan */
+  .dash { grid-template-columns: 1fr; }
+  .side { display: none; }
+
+  /* Kotak statistik jadi 2 kolom */
+  .kpi { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. TEMA KARTUN (menimpa gaya di atas)
+   Bagian ini ditaruh paling bawah supaya aturannya menang dari yang di atas.
+   Isinya: kontur tebal, bayangan offset ala stiker, font Fredoka, logo lencana.
+   -------------------------------------------------------------------------- */
+
+/* Kontur tebal untuk kartu, jendela, kartu hewan, dan tombol layar */
+.box, .wide, .win, .pet, .screens button {
+  border: 2.5px solid var(--edge);
+}
+
+/* Bayangan offset (bergeser ke kanan-bawah) seperti stiker */
+.box, .wide, .win {
+  box-shadow: 4px 4px 0 var(--edge);
+}
+
+/* Kartu "alt" jadi sudut membulat biasa */
+.box.alt {
+  border-radius: 18px;
+}
+
+/* Latar halaman bermotif titik-titik */
+body {
+  background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Semua judul memakai font Fredoka (bulat & tebal) */
+header h1, h1, h2, h3, .logo, .kpi b {
+  font-family: Fredoka, Figtree, sans-serif;
+}
+
+/* Judul besar PAWPAL: bayangan kuning */
+header h1 {
+  color: var(--g);
+  text-shadow: 3px 3px 0 var(--amb);
+  font-weight: 700;
+}
+
+/* Garis bawah navigasi lebih tebal */
+nav {
+  background: var(--bg);
+  border-bottom: 2.5px solid var(--edge);
+}
+
+/* Tombol utama: merah, berkontur, ada "tebal" di bawah; tertekan saat diklik */
+.btn {
+  background: var(--rose);
+  border: 2.5px solid var(--edge);
+  box-shadow: 0 3px 0 var(--edge);
+  font-family: Fredoka, Figtree, sans-serif;
+  font-weight: 500;
+  color: #fff;
+}
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+.btn.o {                        /* tombol outline: latar putih */
+  background: var(--card);
+  color: var(--g);
+}
+
+/* Logo berbentuk lencana kuning */
+.logo {
+  background: var(--amb);
+  color: #12284a;
+  padding: 3px 14px 6px;
+  border: 2.5px solid var(--edge);
+  border-radius: 10px 10px 50% 50% / 10px 10px 45% 45%;
+  font-weight: 700;
+}
+
+/* Hero: lingkaran kuning berkontur */
+.blob {
+  background: var(--amb);
+  border: 3px solid var(--edge);
+  border-radius: 50%;
+}
+
+/* Kartu hewan miring sedikit saat disorot mouse */
+.pet:hover {
+  transform: rotate(-1.5deg);
+}
+
+/* Kontur pada elemen kecil */
+.pet .em   { border: 2px solid var(--edge); }
+.kpi div   { border: 2px solid var(--edge); }
+.ok        { border: 2px dashed var(--g); }
+.tag       { border: 1.5px solid var(--g); }
+.st b      { border: 2px solid var(--edge); }
+
+/* Filter kategori yang aktif diberi bayangan bawah */
+.chips button.on {
+  box-shadow: 0 2px 0 var(--edge);
+}
