@@ -8,7 +8,7 @@
         <span class="title">Hewan yang mencari rumah</span>
         <span class="top-links">
             @auth
-                <a class="btn" href="{{ route(auth()->user()->dashboardRoute()) }}">Dashboard</a>
+                <a class="btn o" href="{{ route(auth()->user()->dashboardRoute()) }}">&larr; Kembali ke Dashboard</a>
             @else
                 <a class="btn" href="{{ route('login') }}">Masuk</a>
             @endauth
