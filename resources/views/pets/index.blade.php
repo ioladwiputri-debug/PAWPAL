@@ -6,6 +6,13 @@
 <main class="page">
     <div class="top">
         <span class="title">Hewan yang mencari rumah</span>
+        <span class="top-links">
+            @auth
+                <a class="btn" href="{{ route(auth()->user()->dashboardRoute()) }}">Dashboard</a>
+            @else
+                <a class="btn" href="{{ route('login') }}">Masuk</a>
+            @endauth
+        </span>
     </div>
 
     <form class="search" method="GET" action="{{ route('pets.index') }}">

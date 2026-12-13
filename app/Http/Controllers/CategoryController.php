@@ -10,7 +10,7 @@ class CategoryController extends Controller
     // Menampilkan daftar kategori
     public function index()
     {
-        $categories = Category::latest()->paginate(10);
+        $categories = Category::latest()->get();
         return view('categories.index', compact('categories'));
     }
 
@@ -29,7 +29,7 @@ class CategoryController extends Controller
 
         Category::create($data);
 
-        return redirect()->route('categories.index')
+        return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori ditambahkan.');
     }
 
@@ -48,7 +48,7 @@ class CategoryController extends Controller
 
         $category->update($data);
 
-        return redirect()->route('categories.index')
+        return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori diubah.');
     }
 
@@ -57,7 +57,7 @@ class CategoryController extends Controller
     {
         $category->delete();
 
-        return redirect()->route('categories.index')
+        return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori dihapus.');
     }
 }

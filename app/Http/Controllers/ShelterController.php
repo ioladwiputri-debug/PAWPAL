@@ -35,19 +35,20 @@ class ShelterController extends Controller
         ));
     }
 
-    public function approve(AdoptionRequest $adoptionRequest)
+    public function reports()
     {
-        $adoptionRequest->update(['status' => 'disetujui']);
-        $adoptionRequest->pet->update(['status' => 'diproses']);
+        $byStatus = Pet::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
-        return back()->with('success', 'Permohonan disetujui.');
-    }
+        $monthly = Adoption::selectRaw('MONTH(adopted_at) as bulan, count(*) as total')
+            ->whereYear('adopted_at', now()->year)
+            ->groupBy('bulan')
+            ->orderBy('bulan')
+            ->pluck('total', 'bulan');
 
-    public function reject(AdoptionRequest $adoptionRequest)
-    {
-        $adoptionRequest->update(['status' => 'ditolak']);
-        $adoptionRequest->pet->update(['status' => 'tersedia']);
+        $adoptionsThisMonth = Adoption::whereYear('adopted_at', now()->year)
+            ->whereMonth('adopted_at', now()->month)
+            ->count();
 
-        return back()->with('success', 'Permohonan ditolak.');
+        return view('shelter.reports.index', compact('byStatus', 'monthly', 'adoptionsThisMonth'));
     }
 }

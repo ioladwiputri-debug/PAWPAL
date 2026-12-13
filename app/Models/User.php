@@ -32,6 +32,15 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            'admin' => 'admin.dashboard',
+            'shelter' => 'shelter.dashboard',
+            default => 'dashboard',
+        };
+    }
+
     /**
      * Get the attributes that should be cast.
      *

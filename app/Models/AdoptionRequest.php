@@ -17,7 +17,15 @@ class AdoptionRequest extends Model
         'address',
         'reason',
         'status',
+        'scheduled_at',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'scheduled_at' => 'datetime',
+        ];
+    }
 
     public const STEPS = ['Diajukan', 'Diverifikasi', 'Disetujui', 'Meet & Greet', 'Selesai'];
 

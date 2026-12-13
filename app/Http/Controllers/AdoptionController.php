@@ -37,6 +37,7 @@ class AdoptionController extends Controller
         }
 
         $adoptionRequest = AdoptionRequest::create([
+            'user_id' => auth()->id(),
             'pet_id' => $pet->id,
             'applicant_name' => $data['applicant_name'],
             'phone' => $data['phone'],
