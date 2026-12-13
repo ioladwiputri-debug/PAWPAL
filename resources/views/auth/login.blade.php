@@ -31,7 +31,6 @@
         </form>
 
         <p class="n" style="margin-top:14px">Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
-        <p class="n" style="font-size:13px">Admin: admin@pawpal.id / password<br>Shelter: shelter@pawpal.id / password<br>Adopter: rina@example.com / password</p>
     </div>
 </main>
 @endsection
