@@ -1,9 +1,10 @@
 * text=auto eol=lf
 
-*.css diff=css
-*.html diff=html
+*.blade.php linguist-vendored
+*.css diff=css linguist-language=CSS
+*.html diff=html linguist-language=HTML
 *.md diff=markdown
-*.php diff=php
+*.php diff=php linguist-language=PHP
 
 /.github export-ignore
 CHANGELOG.md export-ignore
