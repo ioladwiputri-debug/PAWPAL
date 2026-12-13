@@ -132,6 +132,57 @@ a { color: inherit; }
     display: grid;
     place-items: center;
     font-size: clamp(70px, 12vw, 120px);
+    overflow: hidden;
+}
+
+.blob .dog {
+    width: 64%;
+    height: auto;
+    display: block;
+    overflow: visible;
+    animation: pawBob 4s ease-in-out infinite;
+}
+
+.blob .dog .eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pawBlink 4.5s infinite;
+}
+
+.blob .dog .ear {
+    transform-box: fill-box;
+    transform-origin: top center;
+}
+
+.blob .dog .ear-l { animation: pawEarL 4s ease-in-out infinite; }
+.blob .dog .ear-r { animation: pawEarR 4s ease-in-out infinite; }
+
+@keyframes pawBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes pawBlink {
+    0%, 91%, 100% { transform: scaleY(1); }
+    94%, 96% { transform: scaleY(0.08); }
+}
+
+@keyframes pawEarL {
+    0%, 100% { transform: rotate(16deg); }
+    50% { transform: rotate(22deg); }
+}
+
+@keyframes pawEarR {
+    0%, 100% { transform: rotate(-16deg); }
+    50% { transform: rotate(-22deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blob .dog,
+    .blob .dog .eye,
+    .blob .dog .ear {
+        animation: none;
+    }
 }
 
 /* ---------- Filter kategori ---------- */
