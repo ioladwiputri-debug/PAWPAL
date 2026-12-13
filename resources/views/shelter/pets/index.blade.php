@@ -35,7 +35,7 @@
                         <td><b>{{ $pet->emoji }} {{ $pet->name }}</b></td>
                         <td>{{ $pet->category->name }}</td>
                         <td>{{ $pet->age_label }}</td>
-                        <td>{{ $pet->gender_symbol }}</td>
+                        <td>{{ $pet->gender_label }}</td>
                         <td><span class="tag role">{{ $pet->status }}</span></td>
                         <td>
                             <div class="actions">

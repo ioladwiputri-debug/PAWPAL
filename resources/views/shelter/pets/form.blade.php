@@ -49,8 +49,8 @@
             <div>
                 <label for="gender">Gender</label>
                 <select id="gender" name="gender">
-                    <option value="male" @selected(old('gender', $pet->gender) === 'male')>Jantan</option>
-                    <option value="female" @selected(old('gender', $pet->gender) === 'female')>Betina</option>
+                    <option value="male" @selected(old('gender', $pet->gender) === 'male')>Laki-laki</option>
+                    <option value="female" @selected(old('gender', $pet->gender) === 'female')>Wanita</option>
                 </select>
                 @error('gender') <div class="err">{{ $message }}</div> @enderror
             </div>

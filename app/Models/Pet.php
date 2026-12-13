@@ -63,6 +63,11 @@ class Pet extends Model
         return $this->gender === 'male' ? '♂' : '♀';
     }
 
+    public function getGenderLabelAttribute(): string
+    {
+        return $this->gender === 'male' ? 'Laki-laki' : 'Wanita';
+    }
+
     public function getAgeLabelAttribute(): string
     {
         if ($this->age_months < 12) {
