@@ -1,31 +1,52 @@
-@extends('layouts.app')
+@extends('layouts.dashboard')
+
+@section('title', 'Kategori - Admin PAWPAL')
+
+@section('menu')
+    <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+    <a href="{{ route('admin.accounts.index') }}">Daftar Akun</a>
+    <a class="on" href="{{ route('admin.categories.index') }}">Kategori</a>
+    <a href="{{ route('admin.requests.index') }}">Permohonan</a>
+    <a href="{{ route('admin.reports.index') }}">Laporan</a>
+@endsection
 
 @section('content')
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <h1 style="font-size:32px;font-weight:700;color:var(--g)">Kategori</h1>
-        <a href="{{ route('admin.categories.create') }}" class="btn">Tambah</a>
+    <div class="page-head">
+        <h3>Kategori</h3>
+        <div class="actions">
+            <a class="btn o" href="{{ route('admin.dashboard') }}">&larr; Kembali ke Dashboard</a>
+            <a class="btn" href="{{ route('admin.categories.create') }}">Tambah Kategori</a>
+        </div>
     </div>
 
     <div class="wide">
         <table>
-            @forelse ($categories as $c)
+            <thead>
                 <tr>
-                    <td><b>{{ $c->name }}</b></td>
-                    <td style="text-align:right">
-                        <a href="{{ route('admin.categories.edit', $c) }}" class="btn o sm">Ubah</a>
-                        <form action="{{ route('admin.categories.destroy', $c) }}" method="POST"
-                              style="display:inline"
-                              onsubmit="return confirm('Hapus kategori ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn sm">Hapus</button>
-                        </form>
-                    </td>
+                    <th>Nama</th>
+                    <th>Aksi</th>
                 </tr>
-            @empty
-                <tr><td style="color:var(--mute)">Belum ada kategori.</td></tr>
-            @endforelse
+            </thead>
+            <tbody>
+                @forelse ($categories as $c)
+                    <tr>
+                        <td><b>{{ $c->name }}</b></td>
+                        <td>
+                            <div class="actions">
+                                <a href="{{ route('admin.categories.edit', $c) }}" class="btn sm o">Ubah</a>
+                                <form action="{{ route('admin.categories.destroy', $c) }}" method="POST"
+                                      onsubmit="return confirm('Hapus kategori ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn sm" type="submit">Hapus</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="2" class="n">Belum ada kategori.</td></tr>
+                @endforelse
+            </tbody>
         </table>
     </div>
-
 @endsection
