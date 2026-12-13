@@ -4,8 +4,8 @@
 
 @section('menu')
     <a class="{{ request()->routeIs('dashboard') ? 'on' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
-    <a href="{{ route('pets.index') }}">Jelajahi Hewan</a>
-    <a href="{{ route('dashboard') }}#permohonan">Permohonan Saya</a>
+    <a class="{{ request()->routeIs('profile.*') ? 'on' : '' }}" href="{{ route('profile.edit') }}">Profile</a>
+    <a class="{{ request()->routeIs('settings.*') ? 'on' : '' }}" href="{{ route('settings.edit') }}">Pengaturan</a>
 @endsection
 
 @section('content')

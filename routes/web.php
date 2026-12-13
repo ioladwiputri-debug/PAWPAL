@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PetController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShelterAdoptionController;
 use App\Http\Controllers\ShelterController;
 use App\Http\Controllers\ShelterHealthController;
@@ -32,6 +33,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [AdopterController::class, 'dashboard'])->name('dashboard');
     Route::get('/adopsi/ajukan', [AdoptionController::class, 'create'])->name('adoptions.create');
     Route::post('/adopsi', [AdoptionController::class, 'store'])->name('adoptions.store');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/pengaturan', [ProfileController::class, 'settings'])->name('settings.edit');
+    Route::put('/pengaturan', [ProfileController::class, 'updatePassword'])->name('settings.update');
 });
 
 Route::get('/adopsi/{adoptionRequest}', [AdoptionController::class, 'show'])->name('adoptions.show');
