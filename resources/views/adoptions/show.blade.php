@@ -4,6 +4,17 @@
 
 @section('content')
 <main class="page">
+    <div class="top">
+        <a class="logo" href="{{ route('home') }}">🐾 PAWPAL</a>
+        <span class="top-links">
+            @auth
+                <a class="btn o" href="{{ route(auth()->user()->dashboardRoute()) }}">&larr; Kembali ke Dashboard</a>
+            @else
+                <a class="btn o" href="{{ route('home') }}">&larr; Kembali ke Beranda</a>
+            @endauth
+        </span>
+    </div>
+
     <h2>Progres misi #{{ $request->code }}</h2>
 
     <div class="steps">
@@ -21,5 +32,13 @@
     @else
         <div class="ok">Permohonan kamu sedang diverifikasi shelter.</div>
     @endif
+
+    <p style="margin-top:16px">
+        @auth
+            <a class="btn" href="{{ route(auth()->user()->dashboardRoute()) }}">&larr; Kembali ke Dashboard</a>
+        @else
+            <a class="btn" href="{{ route('home') }}">&larr; Kembali ke Beranda</a>
+        @endauth
+    </p>
 </main>
 @endsection

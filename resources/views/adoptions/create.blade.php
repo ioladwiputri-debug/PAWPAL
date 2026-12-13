@@ -4,6 +4,11 @@
 
 @section('content')
 <main class="page">
+    <div class="top">
+        <a class="logo" href="{{ route('home') }}">🐾 PAWPAL</a>
+        <a class="btn o" href="{{ route('pets.show', $pet->slug) }}">&larr; Kembali ke {{ $pet->name }}</a>
+    </div>
+
     <h2>Ajukan adopsi {{ $pet->name }}</h2>
 
     <form class="f" method="POST" action="{{ route('adoptions.store') }}">
@@ -38,7 +43,10 @@
             <div class="err">{{ $message }}</div>
         @enderror
 
-        <button class="btn" type="submit">Kirim permohonan</button>
+        <div class="actions">
+            <button class="btn" type="submit">Kirim permohonan</button>
+            <a class="btn o" href="{{ route('pets.show', $pet->slug) }}">Batal</a>
+        </div>
     </form>
 </main>
 @endsection
