@@ -16,7 +16,7 @@ Platform adopsi hewan berbasis Laravel yang menghubungkan shelter dengan calon a
 
 - Laravel 13 / PHP 8.3
 - MySQL
-- Blade + CSS
+- PHP, HTML, dan CSS
 - Vite
 
 ## Menjalankan

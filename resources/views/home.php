@@ -1,18 +1,17 @@
-@extends('layouts.pawpal')
-
-@section('title', 'PAWPAL')
-
-@section('content')
+<?php
+$title = 'PAWPAL';
+ob_start();
+?>
 <main class="page">
     <div class="top">
-        <a class="logo" href="{{ route('home') }}">🐾 PAWPAL</a>
+        <a class="logo" href="<?= e(route('home')) ?>">🐾 PAWPAL</a>
         <span class="top-links">
-            <a class="muted-link" href="{{ route('pets.index') }}">Jelajahi</a>
-            @auth
-                <a class="btn" href="{{ route(auth()->user()->dashboardRoute()) }}">Dashboard</a>
-            @else
-                <a class="btn" href="{{ route('login') }}">Masuk</a>
-            @endauth
+            <a class="muted-link" href="<?= e(route('pets.index')) ?>">Jelajahi</a>
+            <?php if (auth()->check()): ?>
+                <a class="btn" href="<?= e(route(auth()->user()->dashboardRoute())) ?>">Dashboard</a>
+            <?php else: ?>
+                <a class="btn" href="<?= e(route('login')) ?>">Masuk</a>
+            <?php endif; ?>
         </span>
     </div>
 
@@ -20,8 +19,8 @@
         <div>
             <h2>Misi hari ini: cari rumah baru!</h2>
             <p>Satu hewan, satu keluarga. Pilih sahabat dari shelter terpercaya, ajukan dari rumah, dan pantau misinya sampai selesai.</p>
-            <a class="btn" href="{{ route('pets.index') }}">Mulai misi</a>
-            <a class="btn o" href="{{ route('adoptions.show', 'APW001') }}">Cek progres</a>
+            <a class="btn" href="<?= e(route('pets.index')) ?>">Mulai misi</a>
+            <a class="btn o" href="<?= e(route('adoptions.show', 'APW001')) ?>">Cek progres</a>
         </div>
         <div class="blob">
             <svg class="dog" viewBox="0 0 200 200" role="img" aria-label="Anjing PAWPAL">
@@ -58,9 +57,11 @@
     </div>
 
     <div class="chips">
-        @foreach (['Anjing', 'Kucing', 'Kelinci'] as $c)
-            <a href="{{ route('pets.index', ['kategori' => $c]) }}">{{ $c }}</a>
-        @endforeach
+        <?php foreach (['Anjing', 'Kucing', 'Kelinci'] as $c): ?>
+            <a href="<?= e(route('pets.index', ['kategori' => $c])) ?>"><?= e($c) ?></a>
+        <?php endforeach; ?>
     </div>
 </main>
-@endsection
+<?php
+$content = ob_get_clean();
+include resource_path('views/layouts/pawpal.php');
