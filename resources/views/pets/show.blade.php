@@ -8,7 +8,11 @@
         <a class="logo" href="{{ route('home') }}">🐾 PAWPAL</a>
         <span class="top-links">
             <a class="muted-link" href="{{ route('pets.index') }}">Jelajahi</a>
-            <a class="btn" href="{{ route('shelter.dashboard') }}">Masuk</a>
+            @auth
+                <a class="btn" href="{{ route(auth()->user()->dashboardRoute()) }}">Dashboard</a>
+            @else
+                <a class="btn" href="{{ route('login') }}">Masuk</a>
+            @endauth
         </span>
     </div>
 

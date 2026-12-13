@@ -7,7 +7,7 @@
 
     <div class="wide" style="max-width:520px;padding:20px">
         <form method="POST"
-              action="{{ $category->exists ? route('categories.update', $category) : route('categories.store') }}">
+              action="{{ $category->exists ? route('admin.categories.update', $category) : route('admin.categories.store') }}">
             @csrf
             @if ($category->exists)
                 @method('PUT')
@@ -21,7 +21,7 @@
 
             <div style="margin-top:16px">
                 <button class="btn">Simpan</button>
-                <a href="{{ route('categories.index') }}" class="btn o" style="margin-left:6px">Batal</a>
+                <a href="{{ route('admin.categories.index') }}" class="btn o" style="margin-left:6px">Batal</a>
             </div>
         </form>
     </div>

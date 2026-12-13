@@ -11,7 +11,10 @@
     <header class="topbar">
         <div class="in">
             <span class="logo">🐾 PAWPAL</span>
-            <a href="{{ route('categories.index') }}" style="font-weight:600">Kategori</a>
+            <span>
+                <a href="{{ route('admin.dashboard') }}" style="font-weight:600;margin-right:14px">Dashboard</a>
+                <a href="{{ route('admin.categories.index') }}" style="font-weight:600">Kategori</a>
+            </span>
         </div>
     </header>
 
