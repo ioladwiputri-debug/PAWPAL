@@ -6,13 +6,6 @@
 <main class="page">
     <div class="top">
         <a class="logo" href="{{ route('home') }}">🐾 PAWPAL</a>
-        <span class="top-links">
-            @auth
-                <a class="btn o" href="{{ route(auth()->user()->dashboardRoute()) }}">&larr; Kembali ke Dashboard</a>
-            @else
-                <a class="btn o" href="{{ route('home') }}">&larr; Kembali ke Beranda</a>
-            @endauth
-        </span>
     </div>
 
     <h2>Progres misi #{{ $request->code }}</h2>
