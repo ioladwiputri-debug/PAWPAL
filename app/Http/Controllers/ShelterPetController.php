@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Pet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ShelterPetController extends Controller
 {
@@ -25,7 +26,10 @@ class ShelterPetController extends Controller
     {
         $categories = Category::orderBy('id')->get();
 
-        return view('shelter.pets.form', ['pet' => new Pet, 'categories' => $categories]);
+        return view('shelter.pets.form', [
+            'pet' => new Pet,
+            'categories' => $categories
+        ]);
     }
 
     public function store(Request $request)
@@ -35,9 +39,14 @@ class ShelterPetController extends Controller
         $data['shelter_id'] = $this->shelter()->id;
         $data['slug'] = Pet::uniqueSlug($data['name']);
 
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('pets', 'public');
+        }
+
         Pet::create($data);
 
-        return redirect()->route('shelter.pets.index')->with('success', 'Hewan berhasil ditambahkan.');
+        return redirect()->route('shelter.pets.index')
+            ->with('success', 'Hewan berhasil ditambahkan.');
     }
 
     public function edit(Pet $pet)
@@ -56,16 +65,30 @@ class ShelterPetController extends Controller
             $data['slug'] = Pet::uniqueSlug($data['name'], $pet->id);
         }
 
+        if ($request->hasFile('photo')) {
+            if ($pet->photo) {
+                Storage::disk('public')->delete($pet->photo);
+            }
+
+            $data['photo'] = $request->file('photo')->store('pets', 'public');
+        }
+
         $pet->update($data);
 
-        return redirect()->route('shelter.pets.index')->with('success', 'Hewan berhasil diperbarui.');
+        return redirect()->route('shelter.pets.index')
+            ->with('success', 'Hewan berhasil diperbarui.');
     }
 
     public function destroy(Pet $pet)
     {
+        if ($pet->photo) {
+            Storage::disk('public')->delete($pet->photo);
+        }
+
         $pet->delete();
 
-        return redirect()->route('shelter.pets.index')->with('success', 'Hewan berhasil dihapus.');
+        return redirect()->route('shelter.pets.index')
+            ->with('success', 'Hewan berhasil dihapus.');
     }
 
     private function validated(Request $request): array
@@ -80,6 +103,7 @@ class ShelterPetController extends Controller
             'description' => ['nullable', 'string'],
             'entered_at' => ['nullable', 'date'],
             'steril' => ['nullable', 'boolean'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
 }
