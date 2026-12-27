@@ -1,0 +1,23 @@
+/* Warna, huruf, dan ukuran PAWPAL. Sumber: halaman "Aturan desain" di Figma. */
+:root {
+  --tinta: #12284a;      /* teks utama, garis tepi, bayangan */
+  --biru: #1b63c9;       /* latar navigasi, tombol di kartu */
+  --langit: #d3e6ff;     /* label, tahap yang sudah lewat */
+  --matahari: #ffc933;   /* pilihan aktif, tahap sekarang */
+  --merah: #d9323a;      /* tombol utama */
+  --teks-redup: #4a5f80; /* keterangan */
+  --galat: #b3202a;      /* pesan kesalahan */
+
+  --huruf-judul: "Fredoka", sans-serif;
+  --huruf-teks: "Figtree", sans-serif;
+
+  --sudut-tombol: 14px;
+  --sudut-kotak: 20px;
+  --sudut-kartu: 24px;
+  --sudut-foto: 28px;
+
+  --garis: 2.5px solid var(--tinta);
+  --bayangan-tombol: 0 4px 0 var(--tinta);
+  --bayangan-kartu: 0 5px 0 var(--tinta);
+  --bayangan-foto: 0 6px 0 var(--tinta);
+}
