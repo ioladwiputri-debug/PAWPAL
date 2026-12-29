@@ -1,5 +1,3 @@
-
-
 :root {
     --bg: #e4f0ff;
     --card: #ffffff;
@@ -11,8 +9,6 @@
     --line: #b7d0f2;
     --rose: #e03a3e;
     --edge: #12284a;
-
-    box-sizing: border-box;
 }
 
 * {
@@ -670,4 +666,118 @@ td small { color: var(--mute); }
     .side { display: none; }
     .kpi { grid-template-columns: repeat(2, 1fr); }
     .form-row { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- Profil adopter ---------- */
+.profile-card {
+    width: 100%;
+    max-width: 760px;
+    padding: 24px;
+    margin: 12px 0;
+    background: var(--card);
+    border: 2.5px solid var(--edge);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--edge);
+}
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.profile-avatar {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    display: grid;
+    place-items: center;
+    background: var(--g2);
+    border: 2px solid var(--edge);
+    border-radius: 14px;
+    font-size: 30px;
+}
+
+.profile-heading h3 {
+    margin: 0 0 5px;
+    color: var(--ink);
+}
+
+.profile-heading p {
+    margin: 0;
+    color: var(--mute);
+    font-size: 14px;
+}
+
+.profile-form {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    gap: 18px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.profile-field label {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.profile-field input:focus {
+    outline: 3px solid var(--g2);
+    border-color: var(--g);
+}
+
+.profile-field input:disabled {
+    background: var(--bg);
+    color: var(--mute);
+    cursor: not-allowed;
+}
+
+.profile-field small {
+    color: var(--mute);
+    font-size: 12px;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-heading {
+        align-items: flex-start;
+    }
+
+    .profile-actions {
+        justify-content: stretch;
+    }
+
+    .profile-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
 }
