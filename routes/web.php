@@ -33,14 +33,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [AdopterController::class, 'dashboard'])->name('dashboard');
     Route::get('/adopsi/ajukan', [AdoptionController::class, 'create'])->name('adoptions.create');
     Route::post('/adopsi', [AdoptionController::class, 'store'])->name('adoptions.store');
+    Route::get('/adopsi/{adoptionRequest}', [AdoptionController::class, 'show'])->name('adoptions.show');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/pengaturan', [ProfileController::class, 'settings'])->name('settings.edit');
     Route::put('/pengaturan', [ProfileController::class, 'updatePassword'])->name('settings.update');
 });
-
-Route::get('/adopsi/{adoptionRequest}', [AdoptionController::class, 'show'])->name('adoptions.show');
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
