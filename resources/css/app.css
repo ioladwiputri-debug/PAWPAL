@@ -781,3 +781,120 @@ td small { color: var(--mute); }
         text-align: center;
     }
 }
+
+.settings-card {
+    width: 100%;
+    max-width: 760px;
+    padding: 24px;
+    margin: 12px 0;
+    background: var(--card);
+    border: 2.5px solid var(--edge);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--edge);
+}
+
+.settings-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.settings-icon {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    display: grid;
+    place-items: center;
+    background: var(--g2);
+    border: 2px solid var(--edge);
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+.settings-heading h3 {
+    margin: 0 0 5px;
+    color: var(--ink);
+}
+
+.settings-heading p {
+    margin: 0;
+    color: var(--mute);
+    font-size: 14px;
+}
+
+.settings-form {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    gap: 18px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.settings-field label {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.settings-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.settings-field input:focus {
+    outline: 3px solid var(--g2);
+    border-color: var(--g);
+}
+
+.settings-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    background: var(--g2);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.settings-note p {
+    margin: 0;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .settings-card {
+        padding: 18px;
+    }
+
+    .settings-heading {
+        align-items: flex-start;
+    }
+
+    .settings-actions {
+        justify-content: stretch;
+    }
+
+    .settings-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
