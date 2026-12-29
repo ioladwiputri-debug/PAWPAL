@@ -20,7 +20,7 @@ ob_start();
             <h2>Misi hari ini: cari rumah baru!</h2>
             <p>Satu hewan, satu keluarga. Pilih sahabat dari shelter terpercaya, ajukan dari rumah, dan pantau misinya sampai selesai.</p>
             <a class="btn" href="<?= e(route('pets.index')) ?>">Mulai misi</a>
-            <a class="btn o" href="<?= e(route('adoptions.show', 'APW001')) ?>">Cek progres</a>
+            <a class="btn o" href="<?= e(route('dashboard')) ?>">Cek progres</a>
         </div>
         <div class="blob">
             <svg class="dog" viewBox="0 0 200 200" role="img" aria-label="Anjing PAWPAL">
