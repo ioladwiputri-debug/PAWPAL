@@ -1,23 +1,20 @@
 <?php
 $title = 'Progres misi #'.$request->code.' - PAWPAL';
 
-// Mengambil nomor WhatsApp shelter
 $shelter = $request->pet->shelter;
 $whatsappNumber = preg_replace('/\D+/', '', (string) ($shelter?->phone ?? ''));
 
-// Mengubah format nomor menjadi format internasional Indonesia
 if (str_starts_with($whatsappNumber, '0')) {
     $whatsappNumber = '62'.substr($whatsappNumber, 1);
 } elseif (str_starts_with($whatsappNumber, '8')) {
     $whatsappNumber = '62'.$whatsappNumber;
 }
 
-// Membuat pesan otomatis WhatsApp
 $message = 'Halo, saya '.$request->applicant_name.
     '. Saya ingin berdiskusi mengenai pengajuan adopsi '.
     $request->pet->name.
     ' dengan kode pengajuan '.$request->code.
-    '. Saya ingin mengatur jadwal pertemuan dengan shelter.';
+    '. Saya ingin berdiskusi mengenai proses adopsi.';
 
 $whatsappLink = 'https://wa.me/'.$whatsappNumber.'?text='.rawurlencode($message);
 
@@ -46,15 +43,40 @@ ob_start();
 
     <?php elseif ($request->completedSteps() >= 3): ?>
         <div class="ok">
-            Permohonan disetujui! Silakan atur jadwal pertemuan dengan shelter.
+            Permohonan disetujui! Pantau jadwal pertemuan dengan shelter di bawah ini.
         </div>
 
         <section class="auth-card" style="margin-top:20px">
+            <h3>Jadwal Meet &amp; Greet</h3>
+
+            <?php if ($request->scheduled_at): ?>
+                <p>
+                    <b>Tanggal pertemuan:</b><br>
+                    <?= e($request->scheduled_at->translatedFormat('l, d F Y')) ?>
+                </p>
+
+                <p>
+                    <b>Waktu pertemuan:</b><br>
+                    <?= e($request->scheduled_at->format('H:i')) ?> WIB
+                </p>
+
+                <p class="n">
+                    Silakan datang sesuai jadwal yang telah ditentukan oleh shelter.
+                </p>
+            <?php else: ?>
+                <p class="n">
+                    Jadwal pertemuan belum ditentukan oleh shelter.
+                    Silakan cek kembali halaman ini nanti.
+                </p>
+            <?php endif; ?>
+        </section>
+
+        <section class="auth-card" style="margin-top:16px">
             <h3>Hubungi Shelter</h3>
 
             <p class="n">
-                Diskusikan jadwal pertemuan dan proses adopsi
-                bersama shelter.
+                Hubungi shelter jika ingin berdiskusi mengenai jadwal
+                pertemuan dan proses adopsi.
             </p>
 
             <?php if ($whatsappNumber): ?>
