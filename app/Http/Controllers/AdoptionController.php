@@ -62,7 +62,15 @@ class AdoptionController extends Controller
 
     public function show(AdoptionRequest $adoptionRequest)
     {
-        $adoptionRequest->load('pet');
+        $adoptionRequest->load('pet.shelter');
+        $user = auth()->user();
+
+        abort_unless(
+            $user->role === 'admin'
+            || $adoptionRequest->user_id === $user->id
+            || ($user->role === 'shelter' && $adoptionRequest->pet->shelter?->user_id === $user->id),
+            403
+        );
 
         return view('adoptions.show', ['request' => $adoptionRequest]);
     }
