@@ -21,7 +21,8 @@ Kalau ada yang berbeda antara gambar dan prototype, ikuti [prototype.html](proto
 | Formulir | Hanya untuk pengadopsi yang sudah masuk. Telepon 9 sampai 14 angka, alasan minimal 30 karakter. |
 | Progres | Lima tahap: Diajukan, Diverifikasi, Disetujui, Meet & Greet, Selesai. Tampilkan giliran siapa sekarang. |
 | Atur jadwal | Terbuka setelah permohonan disetujui. Shelter tutup setiap Senin. Jam yang penuh tidak bisa dipilih. |
-| Dashboard | Hanya untuk akun shelter. |
+| Dashboard pengadopsi | Menampilkan misi aktif, jumlah permohonan per status, daftar permohonan, dan rekomendasi hewan. |
+| Dashboard shelter | Hanya untuk akun shelter. |
 
 ## File yang terkait di repo ini
 
@@ -33,6 +34,7 @@ Kalau ada yang berbeda antara gambar dan prototype, ikuti [prototype.html](proto
 | Masuk dan daftar | `resources/views/auth/login.php`, `resources/views/auth/register.php` |
 | Formulir adopsi | `resources/views/adoptions/create.php` |
 | Progres adopsi | `resources/views/adoptions/show.php` |
+| Dashboard pengadopsi | `resources/views/dashboard.php` |
 | Dashboard shelter | `resources/views/shelter/dashboard.php` |
 | Hewan saya | `resources/views/shelter/pets/index.php`, `resources/views/shelter/pets/form.php` |
 | Permohonan | `resources/views/shelter/requests/index.php` |
@@ -45,19 +47,19 @@ Kalau ada yang berbeda antara gambar dan prototype, ikuti [prototype.html](proto
 
 ## Belum didesain
 
-Halaman admin, kategori, dashboard pengadopsi, profil, dan pengaturan sudah ada di repo, tapi belum punya desain.
+Halaman admin, kategori, profil, dan pengaturan sudah ada di repo, tapi belum punya desain.
 
 ## Keadaan komponen
 
 Tombol, kolom isian, dan pilihan punya tampilan biasa, disentuh kursor, ditekan, fokus keyboard, dan nonaktif.
 
-![Keadaan komponen](gambar/keadaan-komponen.png)
+![Keadaan komponen](keadaan-komponen.png)
 
 ## Warna, huruf, dan ukuran
 
 Nilainya ada di [tokens.css](tokens.css).
 
-![Aturan desain](gambar/aturan-desain.png)
+![Aturan desain](aturan-desain.png)
 
 ## Aksesibilitas
 
